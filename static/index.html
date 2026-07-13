@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taobao Product Trends & Metrics Tracker</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS Style -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-chart-line-up logo-icon"></i>
+                    <span class="logo-text">Taobao<span class="orange-text">Tracker</span></span>
+                </div>
+                <div class="status-indicator-badge">
+                    <span class="pulse-dot"></span>
+                    <span class="status-text">Live Sync</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <button class="nav-item active" data-section="overview">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Overview Dashboard</span>
+                </button>
+                <button class="nav-item" data-section="explorer">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    <span>Product Explorer</span>
+                </button>
+                <button class="nav-item" data-section="funnel">
+                    <i class="fa-solid fa-filter"></i>
+                    <span>Funnel Analytics</span>
+                </button>
+                <button class="nav-item" data-section="news">
+                    <i class="fa-solid fa-newspaper"></i>
+                    <span>News Updates</span>
+                </button>
+                <button class="nav-item" data-section="terminal">
+                    <i class="fa-solid fa-terminal"></i>
+                    <span>Scraper Terminal</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button id="trigger-sync-btn" class="sync-button">
+                    <i class="fa-solid fa-rotate"></i>
+                    <span>Run Live Scrape</span>
+                </button>
+                <div class="last-sync-time">
+                    Last sync: <span id="last-sync-val">Loading...</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard View Area -->
+        <main class="main-content">
+            <!-- Header bar -->
+            <header class="content-header">
+                <div class="header-title-container">
+                    <h1 id="section-title">Overview Dashboard</h1>
+                    <p class="section-subtitle">Real-time Taobao search suggestions & transaction conversion indicators</p>
+                </div>
+                <div class="header-actions">
+                    <div class="category-pill-selector" id="category-selector">
+                        <button class="cat-pill active" data-category="All">All Categories</button>
+                        <button class="cat-pill" data-category="Electronics">Electronics</button>
+                        <button class="cat-pill" data-category="Fashion">Fashion</button>
+                        <button class="cat-pill" data-category="Cosmetics">Cosmetics</button>
+                        <button class="cat-pill" data-category="Home">Home</button>
+                        <button class="cat-pill" data-category="Food">Food</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- SECTION 1: OVERVIEW DASHBOARD -->
+            <section id="section-overview" class="dashboard-section active">
+                <!-- KPI metrics cards grid -->
+                <div class="kpi-grid">
+                    <div class="kpi-card" id="kpi-searches">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Search Queries</span>
+                            <div class="kpi-icon-wrapper blue">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-body">
+                            <h2 class="kpi-value" id="val-searches">-</h2>
+                            <div class="kpi-change positive">
+                                <i class="fa-solid fa-arrow-trend-up"></i>
+                                <span>+14.2% vs last week</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card" id="kpi-views">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Product Views</span>
+                            <div class="kpi-icon-wrapper orange">
+                                <i class="fa-solid fa-eye"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-body">
+                            <h2 class="kpi-value" id="val-views">-</h2>
+                            <div class="kpi-change positive">
+                                <i class="fa-solid fa-arrow-trend-up"></i>
+                                <span>+8.7% vs last week</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card" id="kpi-carts">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Added to Cart</span>
+                            <div class="kpi-icon-wrapper purple">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-body">
+                            <h2 class="kpi-value" id="val-carts">-</h2>
+                            <div class="kpi-change positive">
+                                <i class="fa-solid fa-arrow-trend-up"></i>
+                                <span>+11.5% vs last week</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card" id="kpi-purchases">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Purchases</span>
+                            <div class="kpi-icon-wrapper green">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-body">
+                            <h2 class="kpi-value" id="val-purchases">-</h2>
+                            <div class="kpi-change positive">
+                                <i class="fa-solid fa-arrow-trend-up"></i>
+                                <span>+18.4% vs last week</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts panel -->
+                <div class="charts-grid">
+                    <div class="chart-card glass-card">
+                        <div class="chart-card-header">
+                            <h3>E-commerce Funnel Conversion Rates</h3>
+                            <p>Global conversion ratios across searches, views, cart additions, and purchases</p>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="funnelChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card glass-card">
+                        <div class="chart-card-header">
+                            <h3>Trending Search Shares by Category</h3>
+                            <p>Relative distribution of total search volumes</p>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hot items list preview -->
+                <div class="hot-products-section glass-card">
+                    <div class="hot-products-header">
+                        <h3>Trending Products Spotlight</h3>
+                        <a href="#" class="view-all-link" data-target-section="explorer">View Explorer <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="hot-list" id="overview-hot-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: PRODUCT EXPLORER -->
+            <section id="section-explorer" class="dashboard-section">
+                <div class="explorer-toolbar glass-card">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="explorer-search" placeholder="Search product title, tags, description...">
+                    </div>
+                    <div class="filters-container">
+                        <div class="filter-group">
+                            <label for="explorer-sort"><i class="fa-solid fa-sort"></i> Sort By</label>
+                            <select id="explorer-sort">
+                                <option value="searches">Searches (High to Low)</option>
+                                <option value="purchases">Purchases (High to Low)</option>
+                                <option value="conversion_rate">Conversion Rate (High to Low)</option>
+                                <option value="trend">Trending Score (High to Low)</option>
+                                <option value="price_low">Price: Low to High</option>
+                                <option value="price_high">Price: High to Low</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="products-grid-container" id="products-grid">
+                    <!-- Populated dynamically by JS -->
+                </div>
+            </section>
+
+            <!-- SECTION 3: FUNNEL ANALYTICS -->
+            <section id="section-funnel" class="dashboard-section">
+                <div class="funnel-analytics-container">
+                    <div class="funnel-control glass-card">
+                        <h3>Product Funnel Analyzer</h3>
+                        <p>Analyze transaction leakage and conversion drop-offs for individual trending products.</p>
+                        <div class="product-select-group">
+                            <label for="funnel-product-select">Select Product to Analyze</label>
+                            <select id="funnel-product-select">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="funnel-visualization-grid">
+                        <div class="funnel-visual-card glass-card">
+                            <div class="funnel-stage" id="stage-searches">
+                                <div class="stage-label">
+                                    <span class="stage-num">1</span>
+                                    <span>Searches</span>
+                                </div>
+                                <div class="stage-bar-wrapper">
+                                    <div class="stage-bar" style="width: 100%;"></div>
+                                </div>
+                                <div class="stage-value" id="funnel-searches-val">0</div>
+                                <div class="stage-dropoff">100% of benchmark</div>
+                            </div>
+                            
+                            <div class="funnel-arrow"><i class="fa-solid fa-circle-chevron-down"></i> <span id="dropoff-search-to-view">Drop-off: 0%</span></div>
+
+                            <div class="funnel-stage" id="stage-views">
+                                <div class="stage-label">
+                                    <span class="stage-num">2</span>
+                                    <span>Views</span>
+                                </div>
+                                <div class="stage-bar-wrapper">
+                                    <div class="stage-bar" id="bar-views"></div>
+                                </div>
+                                <div class="stage-value" id="funnel-views-val">0</div>
+                                <div class="stage-dropoff" id="pct-searches-to-views">0%</div>
+                            </div>
+
+                            <div class="funnel-arrow"><i class="fa-solid fa-circle-chevron-down"></i> <span id="dropoff-view-to-cart">Drop-off: 0%</span></div>
+
+                            <div class="funnel-stage" id="stage-carts">
+                                <div class="stage-label">
+                                    <span class="stage-num">3</span>
+                                    <span>Add to Carts</span>
+                                </div>
+                                <div class="stage-bar-wrapper">
+                                    <div class="stage-bar" id="bar-carts"></div>
+                                </div>
+                                <div class="stage-value" id="funnel-carts-val">0</div>
+                                <div class="stage-dropoff" id="pct-views-to-carts">0%</div>
+                            </div>
+
+                            <div class="funnel-arrow"><i class="fa-solid fa-circle-chevron-down"></i> <span id="dropoff-cart-to-purchase">Drop-off: 0%</span></div>
+
+                            <div class="funnel-stage" id="stage-purchases">
+                                <div class="stage-label">
+                                    <span class="stage-num">4</span>
+                                    <span>Purchases</span>
+                                </div>
+                                <div class="stage-bar-wrapper">
+                                    <div class="stage-bar" id="bar-purchases"></div>
+                                </div>
+                                <div class="stage-value" id="funnel-purchases-val">0</div>
+                                <div class="stage-dropoff" id="pct-carts-to-purchases">0%</div>
+                            </div>
+                        </div>
+
+                        <div class="funnel-stats-card glass-card">
+                            <h3>Leakage Report</h3>
+                            <div class="leakage-list">
+                                <div class="leakage-item">
+                                    <div class="leakage-icon red"><i class="fa-solid fa-user-slash"></i></div>
+                                    <div class="leakage-info">
+                                        <h4>Search-to-View Bounce</h4>
+                                        <p id="leakage-bounce-val">0 users searched but did not click the product.</p>
+                                    </div>
+                                </div>
+                                <div class="leakage-item">
+                                    <div class="leakage-icon yellow"><i class="fa-solid fa-cart-arrow-down"></i></div>
+                                    <div class="leakage-info">
+                                        <h4>Cart Abandonment Rate</h4>
+                                        <p id="leakage-abandon-val">0 users viewed but did not add to cart.</p>
+                                    </div>
+                                </div>
+                                <div class="leakage-item">
+                                    <div class="leakage-icon orange"><i class="fa-solid fa-credit-card"></i></div>
+                                    <div class="leakage-info">
+                                        <h4>Checkout Dropout</h4>
+                                        <p id="leakage-checkout-val">0 users added to cart but did not purchase.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="funnel-kpi-row">
+                                <div class="funnel-kpi-sub">
+                                    <span class="kpi-sub-label">Overall Conversion</span>
+                                    <h3 id="funnel-overall-pct">0%</h3>
+                                </div>
+                                <div class="funnel-kpi-sub">
+                                    <span class="kpi-sub-label">Avg. Purchase Price</span>
+                                    <h3 id="funnel-product-price">RMB 0.00</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: NEWS UPDATES -->
+            <section id="section-news" class="dashboard-section">
+                <div class="news-updates-grid" id="news-grid">
+                    <!-- Populated dynamically -->
+                </div>
+            </section>
+
+            <!-- SECTION 5: SCRAPER TERMINAL -->
+            <section id="section-terminal" class="dashboard-section">
+                <div class="terminal-container glass-card">
+                    <div class="terminal-titlebar">
+                        <div class="window-controls">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <div class="window-title">Taobao Scraper Console v2.4 (Active)</div>
+                        <div class="terminal-actions">
+                            <button id="clear-terminal-btn" class="term-action-btn"><i class="fa-solid fa-trash-can"></i> Clear</button>
+                        </div>
+                    </div>
+                    <div class="terminal-body" id="terminal-screen">
+                        <div class="term-line system-line">[SYSTEM] Initializing console link... Connected to backend process.</div>
+                        <div class="term-line command-line"># python taobao_fetcher.py --mode=suggest --rate-limit=0.5</div>
+                        <div class="term-line info-line">[INFO] Scraper loaded. Awaiting manual trigger or next scheduled cron job.</div>
+                        <div class="term-line blink-line">_</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Product Analysis Modal -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal-content glass-card">
+            <button class="close-modal-btn" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body" id="modal-detail-content">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
