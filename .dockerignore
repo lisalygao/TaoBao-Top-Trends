@@ -1,0 +1,28 @@
+# The .dockerignore file excludes files from the container build context.
+# https://docs.docker.com/engine/reference/builder/#dockerignore
+
+# Git
+.git
+.gitignore
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE files
+.vscode/
+.idea/
+
+# Local run files
+run.py
